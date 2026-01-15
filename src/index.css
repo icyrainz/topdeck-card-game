@@ -1,0 +1,529 @@
+:root {
+  /* Faction colors */
+  --fire: #e94560;
+  --fire-dark: #a62f44;
+  --water: #4a90d9;
+  --water-dark: #2d5a8a;
+  --earth: #8b7355;
+  --earth-dark: #5c4d3a;
+  --air: #87ceeb;
+  --air-dark: #5a9ab8;
+  --shadow: #6b4d8a;
+  --shadow-dark: #4a3560;
+
+  /* UI colors */
+  --bg-dark: #0a0a0f;
+  --bg-card: #1a1a2e;
+  --bg-hover: #252540;
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a0a0;
+  --gold: #ffd700;
+  --mana-blue: #4a9eff;
+
+  /* Rarity colors */
+  --common: #808080;
+  --uncommon: #1eff00;
+  --rare: #0070dd;
+  --legendary: #ff8000;
+
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color: var(--text-primary);
+  background-color: var(--bg-dark);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 0.6em 1.2em;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+button:hover {
+  background: var(--bg-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: linear-gradient(135deg, var(--fire), var(--fire-dark));
+  color: white;
+}
+
+button.primary:hover {
+  filter: brightness(1.1);
+}
+
+/* Card styling */
+.card {
+  width: 120px;
+  height: 170px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 2px solid var(--common);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card.selected {
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px var(--gold);
+  border-color: var(--gold);
+}
+
+.card.playable {
+  border-color: var(--mana-blue);
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px var(--mana-blue); }
+  50% { box-shadow: 0 0 15px var(--mana-blue); }
+}
+
+.card.uncommon { border-color: var(--uncommon); }
+.card.rare { border-color: var(--rare); }
+.card.legendary { border-color: var(--legendary); }
+
+.card.fire { background: linear-gradient(180deg, var(--fire-dark) 0%, var(--bg-card) 40%); }
+.card.water { background: linear-gradient(180deg, var(--water-dark) 0%, var(--bg-card) 40%); }
+.card.earth { background: linear-gradient(180deg, var(--earth-dark) 0%, var(--bg-card) 40%); }
+.card.air { background: linear-gradient(180deg, var(--air-dark) 0%, var(--bg-card) 40%); }
+.card.shadow { background: linear-gradient(180deg, var(--shadow-dark) 0%, var(--bg-card) 40%); }
+
+.card-cost {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 28px;
+  height: 28px;
+  background: var(--mana-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  color: white;
+  border: 2px solid white;
+  z-index: 1;
+}
+
+.card-art {
+  height: 60px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin: 12px 8px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.card-name {
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-text {
+  font-size: 8px;
+  text-align: center;
+  padding: 2px 6px;
+  flex: 1;
+  overflow: hidden;
+  color: var(--text-secondary);
+}
+
+.card-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.card-attack {
+  color: var(--fire);
+}
+
+.card-health {
+  color: var(--uncommon);
+}
+
+/* Game board */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 10px;
+  gap: 10px;
+}
+
+.player-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-area.opponent {
+  flex-direction: column-reverse;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--bg-card);
+  border-radius: 8px;
+}
+
+.player-health {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--uncommon);
+}
+
+.player-mana {
+  font-size: 18px;
+  color: var(--mana-blue);
+}
+
+.spell-mana {
+  color: var(--legendary);
+}
+
+.board-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+}
+
+.hand {
+  display: flex;
+  justify-content: center;
+  gap: -20px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+.hand .card {
+  margin: 0 -15px;
+  transition: transform 0.15s ease, margin 0.15s ease;
+}
+
+.hand .card:hover {
+  transform: translateY(-20px) scale(1.05);
+  z-index: 10;
+  margin: 0 5px;
+}
+
+.deck-info {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Battle field divider */
+.battlefield-divider {
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--fire), var(--water), var(--earth), var(--air), var(--shadow), transparent);
+  margin: 4px 0;
+  border-radius: 2px;
+}
+
+/* Actions bar */
+.actions-bar {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px;
+}
+
+/* Menu screens */
+.menu-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 24px;
+  padding: 20px;
+}
+
+.menu-title {
+  font-size: 48px;
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--fire), var(--water), var(--air));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+}
+
+.menu-buttons button {
+  padding: 16px 24px;
+  font-size: 18px;
+}
+
+/* Deck builder */
+.deck-builder {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  padding: 20px;
+  height: 100vh;
+}
+
+.card-collection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 16px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.deck-list {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deck-list h3 {
+  text-align: center;
+  border-bottom: 1px solid var(--bg-hover);
+  padding-bottom: 8px;
+}
+
+.deck-cards {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.deck-card-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background: var(--bg-hover);
+  border-radius: 4px;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.deck-card-entry .cost {
+  color: var(--mana-blue);
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.deck-card-entry .count {
+  color: var(--text-secondary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-hover);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Animations */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-enter {
+  animation: card-enter 0.3s ease;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-hover);
+  border-radius: 8px;
+  padding: 12px;
+  z-index: 1000;
+  max-width: 250px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Game over overlay */
+.game-over-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  z-index: 100;
+}
+
+.game-over-overlay h1 {
+  font-size: 48px;
+}
+
+.game-over-overlay.victory h1 {
+  color: var(--gold);
+}
+
+.game-over-overlay.defeat h1 {
+  color: var(--fire);
+}
+
+/* Draft mode */
+.draft-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 24px;
+}
+
+.draft-choices {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+.draft-choices .card {
+  transform: scale(1.3);
+}
+
+.draft-choices .card:hover {
+  transform: scale(1.4);
+}
+
+.draft-progress {
+  display: flex;
+  gap: 8px;
+}
+
+.draft-progress span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg-hover);
+}
+
+.draft-progress span.filled {
+  background: var(--gold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    width: 100px;
+    height: 140px;
+  }
+
+  .card-art {
+    height: 45px;
+  }
+
+  .card-name {
+    font-size: 9px;
+  }
+
+  .deck-builder {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-title {
+    font-size: 32px;
+  }
+}
